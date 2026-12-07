@@ -1,0 +1,595 @@
+3D Tilt Effect Using JavaScript
+
+1.  Introduction
+
+In this learning session, I explored how to create a 3D tilt effect using JavaScript and CSS.
+
+The goal was to make a card respond to mouse movement. When the mouse moves over a card, the card rotates in 3D space according to the mouse's position. When the mouse leaves the card, it returns to its original position.
+
+I also learned how to extend the effect from a single card to multiple cards using `querySelectorAll()` and `forEach()`.
+
+This helped me understand how JavaScript can calculate values dynamically and use CSS transformations to create interactive visual effects.
+
+2.  Understanding the HTML Connection
+
+First, JavaScript needs to identify which HTML element should receive the effect.
+
+For a single card:
+
+-html
+
+<div id="tiltcard">
+  <h2>Mobile Legends</h2>
+  <p>Explore the world of heroes.</p>
+</div>
+-
+
+JavaScript can select this element using:
+
+-javascript
+const tiltCard = document.getElementById("tiltcard");
+
+- Important concepts
+
+- `document` represents the webpage.
+- `getElementById()` searches for an HTML element using its ID.
+- `tiltCard` is the JavaScript variable storing the selected HTML element.
+
+An ID identifies one unique element. If multiple cards need the same effect, using a shared class is more appropriate.
+
+For example:
+
+-html
+
+<div class="tilt-card">Card 1</div>
+<div class="tilt-card">Card 2</div>
+<div class="tilt-card">Card 3</div>
+<div class="tilt-card">Card 4</div>
+<div class="tilt-card">Card 5</div>
+-
+
+3.  Understanding the IIFE
+
+The original JavaScript starts with:
+
+-javascript
+(function () {
+// 3D Tilt Effect
+})();
+
+-
+
+This is called an Immediately Invoked Function Expression (IIFE).
+
+Breaking it down:
+
+- `function () {}` creates an anonymous function.
+- The parentheses around the function make it a function expression.
+- The final `()` immediately executes the function.
+
+Normally, a function must be called separately:
+
+-javascript
+function sayHello() {
+console.log("Hello");
+}
+
+## sayHello();
+
+An IIFE combines the function definition and execution.
+
+Why use it?
+
+It creates a separate scope for variables. Variables declared inside the function do not become global variables.
+
+4.  Checking Whether the Card Exists
+
+-javascript
+if (tiltCard) {
+// Execute the tilt effect
+}
+
+-
+
+This condition checks whether JavaScript successfully found the card.
+
+If the element exists, the code inside the condition executes.
+
+If it does not exist, JavaScript skips that code.
+
+This is useful when the same JavaScript file is included on multiple pages, but not every page contains the tilt card.
+
+5.  Understanding Event Listeners
+
+-javascript
+tiltCard.addEventListener("mousemove", (e) => {
+// Tilt calculations
+});
+
+-
+
+`addEventListener()` allows JavaScript to listen for an event on an HTML element.
+
+In this example:
+
+- `tiltCard` is the element receiving the listener.
+- `"mousemove"` is the event being monitored.
+- `(e) => {}` is the callback function that executes when the event happens.
+
+What is `e`?
+
+`e` is the event object.
+
+It contains information about the mouse movement.
+
+Two important properties are:
+
+-javascript
+e.clientX
+e.clientY
+
+-
+
+- `clientX` gives the mouse's horizontal position relative to the browser viewport.
+- `clientY` gives the mouse's vertical position relative to the browser viewport.
+
+The event object allows JavaScript to know where the mouse is moving.
+
+6.  Understanding getBoundingClientRect()
+
+-javascript
+const rect = tiltCard.getBoundingClientRect();
+
+-
+
+This method returns information about the element's position and dimensions relative to the viewport.
+
+Important properties:
+
+| Property | Meaning |
+|||
+| `rect.left` | Element's left position |
+| `rect.right` | Element's right position |
+| `rect.top` | Element's top position |
+| `rect.bottom` | Element's bottom position |
+| `rect.width` | Element's width |
+| `rect.height` | Element's height |
+
+Why do we need this?
+
+The mouse coordinates from `clientX` and `clientY` are relative to the browser viewport.
+
+However, the tilt effect needs to understand the mouse position inside the card itself.
+
+Therefore, we use the card's position and dimensions to calculate the mouse's position relative to the card.
+
+7.  Calculating Mouse Position Inside the Card
+
+-javascript
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+-
+
+This is one of the most important parts of the effect.
+
+Horizontal calculation
+
+-javascript
+const x = e.clientX - rect.left;
+
+-
+
+This converts the mouse's horizontal viewport coordinate into a coordinate relative to the card's left edge.
+
+Example:
+
+- Mouse viewport position: 350px
+- Card's left position: 200px
+
+Calculation:
+
+-text
+x = 350 - 200
+x = 150px
+
+-
+
+The mouse is 150px from the card's left edge.
+
+Vertical calculation
+
+-javascript
+const y = e.clientY - rect.top;
+
+-
+
+Example:
+
+- Mouse viewport position: 250px
+- Card's top position: 150px
+
+Calculation:
+
+-text
+y = 250 - 150
+y = 100px
+
+-
+
+The mouse is 100px from the card's top edge.
+
+Important concept
+
+We are converting viewport coordinates into element-relative coordinates.
+
+This allows the effect to work regardless of where the card is positioned on the webpage.
+
+8.  Finding the Center of the Card
+
+-javascript
+const centerX = rect.width / 2;
+const centerY = rect.height / 2;
+
+-
+
+The card's center is needed because the rotation depends on how far the mouse is from the center.
+
+Example:
+
+-text
+Card width = 400px
+Card height = 300px
+
+-
+
+Calculations:
+
+-text
+centerX = 400 / 2 = 200px
+centerY = 300 / 2 = 150px
+
+-
+
+Therefore, the center coordinate is:
+
+-text
+(200, 150)
+
+-
+
+When the mouse reaches this coordinate, the card should have zero rotation.
+
+9.  Understanding the Rotation Calculations
+
+-javascript
+const rotateX = (y - centerY) / 10;
+const rotateY = (centerX - x) / 10;
+
+-
+
+These calculations determine how much the card should rotate.
+
+Understanding rotateX
+
+-javascript
+const rotateX = (y - centerY) / 10;
+
+-
+
+This calculates the mouse's vertical distance from the center.
+
+- Mouse above center = negative value.
+- Mouse below center = positive value.
+- Mouse at center = zero.
+
+Dividing by 10 reduces the rotation amount, making the effect less extreme.
+
+Understanding rotateY
+
+-javascript
+const rotateY = (centerX - x) / 10;
+
+-
+
+This calculates the mouse's horizontal distance from the center.
+
+Notice that the subtraction is reversed.
+
+- Mouse left of center = positive value.
+- Mouse right of center = negative value.
+- Mouse at center = zero.
+
+The reversed subtraction controls the direction of the Y-axis rotation.
+
+Example calculations
+
+Assume:
+
+-text
+Card width = 400px
+Card height = 300px
+
+centerX = 200px
+centerY = 150px
+
+-
+
+| Mouse position | Calculation | Rotation |
+||||
+| Above center (y = 50) | (50 - 150) / 10 | rotateX = -10° |
+| Below center (y = 250) | (250 - 150) / 10 | rotateX = +10° |
+| Left of center (x = 50) | (200 - 50) / 10 | rotateY = +15° |
+| Right of center (x = 350) | (200 - 350) / 10 | rotateY = -15° |
+
+These calculations convert the mouse's distance from the center into rotation angles.
+
+10. Applying the 3D Transformation
+
+-javascript
+tiltCard.style.transform =
+`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+-
+
+This is where JavaScript and CSS connect.
+
+JavaScript calculates the rotation values. CSS uses those values to visually rotate the card.
+
+Understanding each property
+
+**`style.transform`**
+
+Changes the element's inline CSS transform property.
+
+**`perspective(1000px)`**
+
+Creates a 3D perspective effect.
+
+A smaller perspective value generally produces a stronger 3D appearance, while a larger value produces a subtler appearance.
+
+**`rotateX()`**
+
+Rotates the card around its horizontal axis.
+
+**`rotateY()`**
+
+Rotates the card around its vertical axis.
+
+Understanding template literals
+
+Backticks allow JavaScript variables to be inserted into a string using `${}`.
+
+For example:
+
+-javascript
+const rotateX = 10;
+const rotateY = -15;
+
+-
+
+The resulting CSS value becomes:
+
+-css
+transform: perspective(1000px) rotateX(10deg) rotateY(-15deg);
+
+-
+
+The `deg` unit represents degrees.
+
+11. Returning the Card to Its Original Position
+
+-javascript
+tiltCard.addEventListener("mouseleave", () => {
+tiltCard.style.transform =
+"perspective(1000px) rotateX(0deg) rotateY(0deg)";
+});
+
+-
+
+`mouseleave` is an event that happens when the mouse leaves the element.
+
+When this happens, both rotation angles are reset to zero.
+
+This returns the card to its original orientation.
+
+Adding a smooth transition
+
+-css
+tiltcard {
+transition: transform 0.3s ease;
+}
+
+-
+
+The transition controls how smoothly the card returns to its original position.
+
+Without a transition, the card can snap back immediately.
+
+12. Extending the Effect to Five Cards
+
+Initially, the code selected one card using:
+
+-javascript
+const tiltCard = document.getElementById("tiltcard");
+
+-
+
+However, I wanted to apply the same effect to five different cards.
+
+Instead of selecting five IDs individually, I learned that using a shared class is more efficient.
+
+HTML
+
+-html
+
+<div class="tilt-card">Card 1</div>
+<div class="tilt-card">Card 2</div>
+<div class="tilt-card">Card 3</div>
+<div class="tilt-card">Card 4</div>
+<div class="tilt-card">Card 5</div>
+-
+
+Selecting all cards
+
+-javascript
+const tiltCards = document.querySelectorAll(".tilt-card");
+
+-
+
+`querySelectorAll()` selects every element matching the CSS selector.
+
+It returns a NodeList containing the matching elements.
+
+Understanding forEach()
+
+-javascript
+tiltCards.forEach((tiltCard) => {
+// Apply the tilt effect
+});
+
+-
+
+`forEach()` loops through the collection and executes a callback function for every element.
+
+The `tiltCard` parameter represents the current card in each iteration.
+
+For example:
+
+-text
+First iteration → Card 1
+Second iteration → Card 2
+Third iteration → Card 3
+Fourth iteration → Card 4
+Fifth iteration → Card 5
+
+-
+
+The important difference:
+
+- `tiltCards` represents the entire collection.
+- `tiltCard` represents one individual element.
+
+Therefore, we write:
+
+-javascript
+tiltCard.addEventListener(...)
+
+-
+
+not:
+
+-javascript
+tiltCards.addEventListener(...)
+
+-
+
+The event listener must be attached to an individual HTML element.
+
+13. Complete JavaScript for Five Cards
+
+-javascript
+(function () {
+const tiltCards = document.querySelectorAll(".tilt-card");
+
+tiltCards.forEach((tiltCard) => {
+
+    tiltCard.addEventListener("mousemove", (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = (y - centerY) / 10;
+      const rotateY = (centerX - x) / 10;
+
+      tiltCard.style.transform =
+        `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    tiltCard.addEventListener("mouseleave", () => {
+      tiltCard.style.transform =
+        "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    });
+
+});
+})();
+
+- CSS
+
+  -css
+  .tilt-card {
+  transition: transform 0.3s ease;
+  }
+
+-
+
+The same effect is now attached to all five cards, but each card calculates its rotation independently using its own position and dimensions.
+
+14. Complete Execution Flow
+
+The entire effect follows this sequence:
+
+1. **Select the elements:** JavaScript finds all elements with the `tilt-card` class.
+2. **Loop through the collection:** `forEach()` processes each card individually.
+3. **Listen for mouse movement:** `mousemove` executes the callback whenever the mouse moves over the current card.
+4. **Get the card's dimensions:** `getBoundingClientRect()` provides its position and size.
+5. **Calculate mouse coordinates:** `x` and `y` represent the mouse position relative to the card.
+6. **Find the center:** `centerX` and `centerY` calculate the center coordinates.
+7. **Calculate rotations:** `rotateX` and `rotateY` determine the rotation angles.
+8. **Apply transformation:** JavaScript updates the card's CSS transform.
+9. **Reset on mouse leave:** `mouseleave` returns the card to its neutral position.
+
+The connection between JavaScript and CSS
+
+| JavaScript | CSS responsibility |
+|||
+| `getBoundingClientRect()` | Provides element dimensions and position |
+| Mouse coordinates | Determine the pointer position |
+| `rotateX` and `rotateY` | Calculate rotation angles |
+| `style.transform` | Applies the 3D transformation |
+| `mouseleave` | Resets the transformation |
+| CSS `transition` | Controls animation smoothness |
+
+15. Important Lessons Learned
+
+Through this effect, I learned several important frontend development concepts:
+
+- **IIFE:** How to execute a function immediately and keep variables inside its scope.
+- **DOM selection:** How JavaScript selects HTML elements using IDs and classes.
+- **Conditional statements:** How to check whether an element exists before using it.
+- **Event listeners:** How JavaScript responds to mouse events.
+- **Event objects:** How to access mouse coordinates through `clientX` and `clientY`.
+- **getBoundingClientRect():** How to retrieve an element's position and dimensions.
+- **Coordinate conversion:** How to convert viewport coordinates into coordinates relative to an element.
+- **Mathematical calculations:** How to calculate the distance between the mouse and the card's center.
+- **CSS transformations:** How to create 3D rotations using `perspective()`, `rotateX()` and `rotateY()`.
+- **Template literals:** How to insert dynamically calculated values into CSS strings.
+- **querySelectorAll():** How to select multiple elements using one class.
+- **forEach():** How to apply the same functionality to multiple elements individually.
+
+16. Things to Remember
+
+1. An ID is intended for one unique element; a class can be shared by multiple elements.
+1. `querySelectorAll()` returns a collection, not one individual HTML element.
+1. `forEach()` processes each element in that collection.
+1. `clientX` and `clientY` are viewport-relative coordinates.
+1. `getBoundingClientRect()` provides the element's viewport-relative position and dimensions.
+1. Subtracting `rect.left` and `rect.top` converts mouse coordinates into card-relative coordinates.
+1. `transform` defines the visual transformation; `transition` controls how changes are animated.
+1. JavaScript performs the calculations, while CSS handles the visual transformation.
+
+1. My Learning Reflection
+
+At first, I understood the tilt effect as code that simply rotates a card when the mouse moves.
+
+But after breaking it down, I understood that the effect is based on a sequence of calculations.
+
+The most important concept was understanding the relationship between the mouse coordinates and the card's own coordinates. I also learned that the card's center is used as a reference point to calculate the rotation direction and amount.
+
+When I wanted to apply the same effect to five cards, I initially thought I needed to select every ID separately. I learned that `querySelectorAll()` and `forEach()` provide a cleaner approach by selecting a group of elements and processing each one individually.
+
+This session helped me understand how DOM selection, event listeners, mathematical calculations, and CSS transformations work together to create an interactive frontend effect.
