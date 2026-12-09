@@ -204,17 +204,60 @@ const cardobserver = new IntersectionObserver(
   /* calculate scrollY of the document */ (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
+        entry.target.classList.add(
+          "visible",
+        ); /*The actual HTML element being observed*/
 
         cardobserver.unobserve(fourthContent);
       }
     }); /*The only code that knows about your 0.4 threshold is the observer.*/
   },
   {
-    root: fourthContent,
-    threshold: 0.3 /* the observer triggers when appoximately 10% of the section section is visible*/,
+    root: fourthContent /*telling the observer to use fourthContent itself as the viewing area.*/,
+    threshold: 0.3,
   },
-  /*.second-part tells JavaScript when the user reaches the second section.*/
-  /*.second-part-content is the element we actually want to animate.*/
 );
 laneCards.forEach((card) => cardobserver.observe(card));
+
+//sixthpart
+
+const sixthpart = document.querySelector(".sixth-part");
+const counts = document.querySelectorAll(".count");
+
+function runCount(el) {
+  const target = Number(
+    el.dataset.target,
+  ); /*Reads the data-target text and turns it into a number*/
+  const duration = 2000;
+  let start = null;
+
+  function step(now) {
+    if (start === null) start = now; /*Saves the first frame's time, once*/
+
+    const progress = Math.min(
+      (now - start) / duration,
+      1,
+    ); /*WITHOUT IT 	The number would keep growing past the target*/
+    el.textContent = Math.floor(progress * target);
+
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    }
+  }
+
+  requestAnimationFrame(step);
+}
+
+const sixthobserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        counts.forEach(runCount);
+        sixthobserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.3 },
+);
+
+sixthobserver.observe(sixthpart);
