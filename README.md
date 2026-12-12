@@ -1,4 +1,8 @@
-# Mobile Legends Website (MLBB_project)
+
+<h1 align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=FFD166&center=true&vCenter=true&width=550&lines=Mobile+Legends+Website;Exploring+Code%2C+Design+%26+Creativity" alt="Typing SVG" />
+</h1>
+
 
 A scroll-driven landing page themed on *Mobile Legends: Bang Bang*, built with HTML, CSS and JavaScript.
 
