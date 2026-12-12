@@ -261,3 +261,39 @@ const sixthobserver = new IntersectionObserver(
 );
 
 sixthobserver.observe(sixthpart);
+
+const timelineItems = document.querySelectorAll(".timeline-item");
+
+const timelineObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        // Keep observing if you want it to repeat, or unobserve for a one-way entrance:
+        timelineObserver.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    threshold: 0.25, // Triggers when 25% of the timeline item enters view
+  },
+);
+
+timelineItems.forEach((item) => timelineObserver.observe(item));
+const spotlightSection = document.querySelector(".spotlight-section");
+
+const spotlightObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal");
+        spotlightObserver.unobserve(entry.target); // Runs once
+      }
+    });
+  },
+  {
+    threshold: 0.4, // Fires when 40% of the section is visible on screen
+  },
+);
+
+spotlightObserver.observe(spotlightSection);

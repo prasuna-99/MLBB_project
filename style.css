@@ -794,3 +794,294 @@ third part
   font-size: clamp(18px, 2vw, 30px);
   color: antiquewhite;
 }
+.seventh-part {
+  position: relative;
+  top: 0;
+  left: 0;
+  background-color: #000;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+}
+.justify-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%); /* Centers the content */
+  z-index: 1;
+
+  display: flex;
+  justify-content: space-around;
+  flex-direction: row;
+}
+.justify-content img {
+  width: 400px;
+  height: 400px;
+}
+.roles {
+  display: flex;
+  justify-content: space-around;
+  gap: 50px;
+  font-family: Poppins, sans-serif;
+  color: antiquewhite;
+}
+/* Container holding the vertical center line */
+.timeline-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 120px 4vw;
+  background-color: #0b0c10;
+  overflow: hidden;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Central vertical line running down the middle */
+.timeline-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(60, 120, 255, 0.2),
+    #3c78ff 50%,
+    rgba(221, 20, 81, 0.4)
+  );
+  z-index: 0;
+}
+
+/* Each alternating row */
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 160px;
+  width: 100%;
+  z-index: 1;
+
+  /* Initial state before IntersectionObserver reveals it */
+  opacity: 0;
+  transform: translateY(80px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Revealed state triggered by JS */
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Alternate sides using flex-direction */
+.timeline-item.flip {
+  flex-direction: row-reverse;
+}
+
+/* Left & Right content boxes occupy equal halves minus padding */
+.timeline-card,
+.timeline-info {
+  width: 44%;
+}
+
+/* Image Card Styling */
+.timeline-card {
+  position: relative;
+  height: 280px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+}
+
+.timeline-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.timeline-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Center Glowing Node */
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #3c78ff;
+  box-shadow: 0 0 15px 4px rgba(60, 120, 255, 0.8);
+  z-index: 2;
+}
+
+.timeline-item.flip .timeline-node {
+  border-color: #dd1451;
+  box-shadow: 0 0 15px 4px rgba(221, 20, 81, 0.8);
+}
+
+/* Text Content Area */
+.timeline-title {
+  font-family: Poppins, sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.timeline-desc {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #a0a5b5;
+}
+
+/* Gradient Words */
+.gradient-blue {
+  background: linear-gradient(90deg, #38bdf8, #3c78ff);
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-red {
+  background: linear-gradient(90deg, #ff4b4b, #dd1451);
+
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-orange {
+  background: linear-gradient(90deg, #fb923c, #c084fc);
+
+  -webkit-text-fill-color: transparent;
+}
+.spotlight-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #050508;
+}
+
+/* Full-bleed background image */
+.spotlight-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Bottom-left anchor */
+.spotlight-content {
+  position: absolute;
+  left: 8vw;
+  bottom: 8vh;
+  z-index: 1;
+}
+
+/* Small label above the title */
+.spotlight-tag {
+  font-family: Poppins, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f7f6f6;
+  text-shadow:
+    #38bdf8 0px 0px 10px,
+    #3c78ff 0px 0px 20px;
+  margin-bottom: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s ease 0.2s,
+    transform 0.8s ease 0.2s;
+}
+
+/* Giant title */
+.spotlight-title {
+  font-family: Poppins, sans-serif;
+  font-size: clamp(60px, 10vw, 140px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 4px;
+  color: #ffffff;
+  text-shadow:
+    #38bdf8 0px 0px 10px,
+    #3c78ff 0px 0px 20px;
+}
+
+/* Every letter starts hidden and shifted downward */
+.spotlight-title span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(50px);
+  filter: blur(8px);
+}
+
+/* ========================================================
+   TRIGGERED STATE (Added by IntersectionObserver)
+   ======================================================== */
+
+.spotlight-section.reveal .spotlight-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.spotlight-section.reveal .spotlight-title span {
+  animation: letterDropIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stagger each letter by roughly 0.1s */
+.spotlight-section.reveal .spotlight-title span:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.spotlight-section.reveal .spotlight-title span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.spotlight-section.reveal .spotlight-title span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.spotlight-section.reveal .spotlight-title span:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.spotlight-section.reveal .spotlight-title span:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.spotlight-section.reveal .spotlight-title span:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+/* Letter entrance animation */
+@keyframes letterDropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
