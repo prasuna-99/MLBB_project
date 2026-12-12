@@ -1,5 +1,19 @@
 history.scrollRestoration = "manual";
 
+// Initialize Lenis smooth momentum scrolling
+const lenis = new Lenis({
+  duration: 1.2, // Time to decelerate (higher = more momentum)
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Natural easing curve
+  smoothWheel: true,
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+
+requestAnimationFrame(raf);
+
 const percentage = document.querySelector(".percentage");
 const progress = document.querySelector(".progress");
 const loader = document.querySelector(".loader");
@@ -142,9 +156,9 @@ let loading = setInterval(() => {
       video.play(); /* Play the video */
 
       website.classList.add("reveal-title");
-    }, 1000); /* tells when to play the animation when the loader is disappear (after 1millisecond)*/
+    }, 500); /* tells when to play the animation when the loader is disappear (after 1millisecond)*/
   }
-}, 20); /* Set the interval to 50 milliseconds for a smooth loading effect */
+}, 50); /* Set the interval to 50 milliseconds for a smooth loading effect */
 
 //third part
 
@@ -292,8 +306,79 @@ const spotlightObserver = new IntersectionObserver(
     });
   },
   {
-    threshold: 0.4, // Fires when 40% of the section is visible on screen
+    threshold: 0.7, // Fires when 70% of the section is visible on screen
   },
 );
 
 spotlightObserver.observe(spotlightSection);
+const tenthSection = document.querySelector(".tenth-section");
+const cards = document.querySelectorAll(".collage-card");
+const tenthInfo = document.querySelector(".tenth-info");
+
+const tenthObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        // Pop the cards in with slight staggered delays
+        cards.forEach((card, index) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(50px)";
+          setTimeout(() => {
+            card.style.transition =
+              "opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+          }, index * 150);
+        });
+
+        // Fade in the text block
+        tenthInfo.style.opacity = "0";
+        tenthInfo.style.transform = "translateX(30px)";
+        setTimeout(() => {
+          tenthInfo.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+          tenthInfo.style.opacity = "1";
+          tenthInfo.style.transform = "translateX(0)";
+        }, 300);
+
+        tenthObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.4 },
+);
+
+tenthObserver.observe(tenthSection);
+
+const gallerySection = document.querySelector(".gallery-section");
+
+const galleryObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        galleryObserver.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    threshold: 0.2, // Triggers as soon as the top of this row rises into view
+  },
+);
+
+galleryObserver.observe(gallerySection);
+
+const finalPart = document.querySelector(".final-part");
+
+const finalObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        finalObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.4 },
+);
+
+finalObserver.observe(finalPart);

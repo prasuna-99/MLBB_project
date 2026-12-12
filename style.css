@@ -1,21 +1,29 @@
 /* width of scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 5px;
 }
 
 /* Track the scrollbar */
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #001756de;
 }
 
 /*  The scrollbar */
 ::-webkit-scrollbar-thumb {
-  background: #d01515;
+  background: #f7f1f1;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #d21b1b;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 * {
   margin: 0; /* Removes default outside spacing */
@@ -288,7 +296,8 @@ body.loading {
   font-family: Arial, sans-serif;
   color: black;
   line-height: 1.6;
-  padding: 10px;
+  padding: 7px;
+  padding-left: 20px;
   text-align: left;
   font-weight: 100;
 }
@@ -1084,4 +1093,266 @@ third part
     transform: translateY(0);
     filter: blur(0);
   }
+}
+/* Section Background */
+.tenth-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0b111e; /* Deep navy tone */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 6vw;
+  overflow: hidden;
+}
+
+/* Two-column Flex Container */
+.tenth-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  gap: 60px;
+}
+
+/* ========================================================
+   LEFT COLUMN: OVERLAPPING CARD COLLAGE
+   ======================================================== */
+
+.tenth-collage {
+  position: relative;
+  width: 520px;
+  height: 580px;
+  flex-shrink: 0;
+}
+
+/* Shared card properties */
+.collage-card {
+  position: absolute;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  background: #111a2e;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collage-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 1. Large Main Card (Back Left) */
+.card-main {
+  width: 340px;
+  height: 460px;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* 2. Smaller Overlapping Card (Front Right) */
+.card-front {
+  width: 260px;
+  height: 360px;
+  top: 140px;
+  left: 240px;
+  z-index: 3;
+  border: 2px solid rgba(56, 189, 248, 0.3); /* Pale water-cyan accent */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
+}
+
+/* 3. Small Bottom Accent Card (Bottom Left / Center) */
+.card-accent {
+  width: 180px;
+  height: 220px;
+  top: 340px;
+  left: 80px;
+  z-index: 2;
+  filter: brightness(0.85); /* Slightly darker to push back in depth */
+}
+
+/* Subtle interactive float on hover */
+.collage-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  z-index: 4;
+}
+
+/* ========================================================
+   RIGHT COLUMN: TYPOGRAPHY
+   ======================================================== */
+
+.tenth-info {
+  flex: 1;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Teal wide-spaced label */
+
+.tenth-title {
+  font-family: Poppins, sans-serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.tenth-desc {
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #94a3b8; /* Muted slate for clean hierarchy */
+}
+.gallery-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0b111e; /* Same continuous dark navy */
+  padding-top: 100px; /* Sits comfortably below the nav pill */
+  padding-left: 6vw; /* Starts cleanly on the left */
+  overflow-x: hidden; /* Allows Card 3 to peek off the right edge cleanly */
+}
+
+/* Row wrapper holding the cards */
+.gallery-row {
+  display: flex;
+  gap: 28px;
+  width: max-content; /* Prevents cards from squeezing to fit the window */
+}
+
+/* Landscape Card */
+.gallery-card {
+  position: relative;
+  width: 380px;
+  height: 240px; /* Landscape proportions matching the video */
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+  background: #151d30;
+
+  /* Hidden starting state: lower down and invisible */
+  opacity: 0;
+  transform: translateY(80px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Pill badge in the bottom-left corner of each card */
+.gallery-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-family: Poppins, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================================
+   STAGGERED ENTRANCE VIA OBSERVER
+   ======================================================== */
+
+.gallery-section.active .gallery-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* The cascading stagger: Left → Middle → Right */
+.gallery-section.active .gallery-card:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.gallery-section.active .gallery-card:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.gallery-section.active .gallery-card:nth-child(3) {
+  transition-delay: 0.35s;
+}
+.final-part {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #05060d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.final-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* swap this for: background: url("images/your-image.jpg") center / cover; */
+  background:
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(255, 140, 40, 0.45),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(60, 120, 255, 0.45),
+      transparent 55%
+    );
+  opacity: 0;
+  transform: translateY(60px);
+  transition:
+    opacity 2.5s ease,
+    transform 2.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.final-message {
+  position: relative;
+  z-index: 1;
+  font-family: Adamina, serif;
+  font-size: 90px;
+  color: bisque;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(100px);
+  transition:
+    opacity 2s ease 1s,
+    transform 2s cubic-bezier(0.16, 1, 0.3, 1) 1s;
+}
+.final-bg {
+  background:
+    linear-gradient(rgba(5, 6, 13, 0.55), rgba(5, 6, 13, 0.55)),
+    url("images/Arrow\ of\ Spring\ \(Miya\).jpg") center / cover no-repeat;
+  object-fit: cover;
+}
+.final-part.in-view .final-bg,
+.final-part.in-view .final-message {
+  opacity: 1;
+  transform: translateY(0);
 }
